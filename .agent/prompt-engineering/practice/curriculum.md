@@ -42,4 +42,3 @@
 1. Debugging: reproduction, evidence gathering, focused fix, and verification.
 2. Research: source-bounded questions with verified facts and limitations.
 3. Structured output: machine-checkable schemas and independently validated fields.
-

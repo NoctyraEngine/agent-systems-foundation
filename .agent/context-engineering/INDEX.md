@@ -21,7 +21,7 @@
 
 PEL/ CELS Interconnection:
 - PELS: ../prompt-engineering
-- CELS: 
+- CELS: .
 - MES: ../memory
 - AHE: ../harness
 - EE: ../evaluation

@@ -29,4 +29,3 @@
 - What worked: Fixed fields, direct source parsing, no speculative fields.
 - What failed: No independent JSON parser was run in the first pass.
 - Status: Tested; repeat with an independent parser before validation.
-

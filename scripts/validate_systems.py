@@ -17,7 +17,6 @@ SYSTEMS = {
 EXPECTED_EE_FILES = 28
 PERSONAL_DATA_PATTERNS = (
     re.compile(r"(?i)c:[\\/]+users[\\/]+[^\\/\s]+"),
-    re.compile(r"(?i)\bZxcy\b"),
     re.compile(r"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"),
 )
 
@@ -42,13 +41,22 @@ def validate() -> list[str]:
         index_path = system_root / "INDEX.md"
         state_path = system_root / "CURRENT_STATE.md"
         index_text = read_markdown(index_path, errors)
-        read_markdown(state_path, errors)
+        state_text = read_markdown(state_path, errors)
+
+        if not index_text.strip():
+            errors.append(f"{index_path.relative_to(ROOT)} is empty")
+        if not state_text.strip():
+            errors.append(f"{state_path.relative_to(ROOT)} is empty")
 
         if folder not in router_text:
             errors.append(f"router is missing the {acronym} path: {folder}")
-        for other_acronym in SYSTEMS:
+        for other_acronym, other_folder in SYSTEMS.items():
             if other_acronym != acronym and other_acronym not in index_text:
                 errors.append(f"{index_path.relative_to(ROOT)} is missing cross-link {other_acronym}")
+            if other_acronym != acronym and f"../{other_folder}" not in index_text:
+                errors.append(
+                    f"{index_path.relative_to(ROOT)} is missing path to {other_acronym}: ../{other_folder}"
+                )
 
     ee_root = ROOT / ".agent" / SYSTEMS["EE"]
     ee_files = [path for path in ee_root.rglob("*") if path.is_file()]

@@ -26,6 +26,6 @@
 System interconnection:
 - PELS: ../prompt-engineering
 - CELS: ../context-engineering
-- MES: 
+- MES: .
 - AHE: ../harness
 - EE: ../evaluation

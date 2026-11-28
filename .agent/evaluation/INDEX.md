@@ -27,4 +27,4 @@ System interconnection:
 - CELS: ../context-engineering
 - MES: ../memory
 - AHE: ../harness
-- EE: 
+- EE: .

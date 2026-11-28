@@ -38,4 +38,3 @@ from the first recorded exercises, not claims of prior performance.
 
 The benchmark is repeatable only when the task, inputs, tools, constraints,
 and evaluator rubric remain comparable.
-
