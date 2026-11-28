@@ -18,18 +18,72 @@ The root [AGENTS.md](AGENTS.md) provides project-level startup hooks, including 
 
 ## Global use
 
-To use this collection as a local shared library, place the `.agent` directory in the agent's accessible home area and configure a short host-level instruction to read `AGENT_SYSTEMS.md`. Host behavior differs; see the host's official documentation before changing global configuration. Remote or sandboxed agents need an accessible copy of the files.
+Place the `.agent` directory at a stable, agent-accessible location such as
+`~/.agent`. Merge it deliberately if that directory already exists; do not
+replace existing host configuration. These examples add a pointer to the
+shared router and do not install or overwrite host files automatically.
+
+### Copilot CLI
+
+Add a short instruction to `~/.copilot/copilot-instructions.md` (or the
+equivalent under `COPILOT_HOME`) telling Copilot CLI to read
+`~/.agent/AGENT_SYSTEMS.md` for relevant tasks. Use an absolute path if the
+host cannot resolve `~`. Copilot CLI also discovers repository `AGENTS.md`
+files; the root `AGENTS.md` in this repository is project-level guidance.
+These instructions describe Copilot CLI, not a global setup for the VS Code
+extension. See the [Copilot CLI custom-instructions documentation](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions).
+
+### OpenCode
+
+Add the router to the `instructions` array in the global
+`~/.config/opencode/opencode.json` or `.jsonc`:
+
+```jsonc
+{
+  "instructions": ["~/.agent/AGENT_SYSTEMS.md"]
+}
+```
+
+Merge the entry with existing settings rather than replacing the file. See
+OpenCode's [instructions documentation](https://opencode.ai/docs/instructions/).
+
+### Hermes Agent
+
+Run `hermes config path` to locate the active profile, then add a short pointer
+to the shared router in that profile's `SOUL.md`. Preserve existing instructions
+and use the resolved path to `.agent/AGENT_SYSTEMS.md` if the host does not
+expand `~`.
+
+These are manual configuration examples, not runtime smoke-test claims. Remote
+or sandboxed agents also need the referenced files to be accessible.
 
 ## Verification
 
-Run the dependency-free validator:
+The dependency-free validator requires Python 3.9 or newer. Run it with the
+Python 3 launcher on Windows:
 
 ```powershell
 py -3 scripts/validate_systems.py
+py -3 -m unittest discover -s tests -t .
 ```
 
-The validator checks that all five systems have readable indexes and current states, EE has 28 files, the startup hooks and cross-links exist, and machine-specific personal paths are absent.
+On macOS or Linux, use:
+
+```sh
+python3 scripts/validate_systems.py
+python3 -m unittest discover -s tests -t .
+```
+
+The validator checks that the PELS reference files have substantive content, all
+five systems have readable indexes and current states, EE has 28 files, the
+startup hooks and cross-links exist, and common Windows, macOS, or Linux
+personal paths and email addresses are absent. It fails if a file cannot be
+scanned.
 
 ## Package note
 
-This is a portable project package, not a copy of any user's complete personal global instructions. Machine-specific paths were converted to repository-relative references. Practice results are retained with their original evidence/status labels; single-run results are not validated general findings.
+This is a portable project package, not a copy of any user's complete personal
+global instructions. Machine-specific paths were converted to repository-
+relative references. Initial practice notes are explicitly unvalidated; no
+numeric scores are presented without retained category measurements and
+evidence.
