@@ -6,34 +6,37 @@ confidence.
 
 ## Evidence-first verification
 
-- Status: TESTED
+- Status: INCOMPLETE; one-run summary only
 - Intended use: Debugging and code verification.
-- Observed benefit: Identified pass/fail results without unsupported success claims.
+- Reported benefit: Identified pass/fail results without unsupported success claims.
 - Evidence: PELS-2026-11-29-DEBUG.
 - Test conditions: Windows PowerShell, Python 3.10 launcher, current repository.
-- Limitations: One exercise; host smoke tests unavailable.
-- Confidence: Medium.
+- Limitations: One-exercise summary only; raw command output and test names
+  were not retained, and host smoke tests were unavailable.
+- Confidence: Low.
 - Repeat required: Yes.
 
 ## Source-bounded research matrix
 
-- Status: TESTED
+- Status: INCOMPLETE; one-run summary only
 - Intended use: Cross-host compatibility research.
-- Observed benefit: Kept conclusions tied to primary documentation and
+- Reported benefit: Kept conclusions tied to primary documentation and
   separate verified facts from runtime limitations.
 - Evidence: PELS-2026-11-29-RESEARCH.
 - Test conditions: Three primary host documentation pages on 2026-11-29.
-- Limitations: Desktop runtime discovery remains unverified.
-- Confidence: Medium.
+- Limitations: Source URLs and access dates were not retained; desktop runtime
+  discovery remains unverified.
+- Confidence: Low.
 - Repeat required: Yes.
 
 ## Fixed-field structured extraction
 
-- Status: TESTED
+- Status: INCOMPLETE; one-run summary only
 - Intended use: Frontmatter and machine-readable result generation.
-- Observed benefit: Produced a limited JSON contract without speculative fields.
+- Reported benefit: Produced a limited JSON contract without speculative fields.
 - Evidence: PELS-2026-11-29-STRUCTURED.
 - Test conditions: Python parsing of the local `SKILL.md` frontmatter.
-- Limitations: Independent JSON parsing passed; repeated fixtures are pending.
-- Confidence: Medium.
+- Limitations: The first-pass output was not retained and independent JSON
+  parsing was not recorded; repeat with independent parsing before promotion.
+- Confidence: Low.
 - Repeat required: Yes.

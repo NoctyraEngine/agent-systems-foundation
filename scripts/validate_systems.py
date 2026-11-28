@@ -15,8 +15,24 @@ SYSTEMS = {
     "EE": "evaluation",
 }
 EXPECTED_EE_FILES = 28
+PELS_CONTENT_FILES = (
+    "CORE_PRINCIPLES.md",
+    "TECHNIQUES.md",
+    "PATTERNS.md",
+    "FAILURE_DATABASE.md",
+    "domains/analysis.md",
+    "domains/coding.md",
+    "domains/debugging.md",
+    "domains/multi-agent.md",
+    "domains/research.md",
+    "domains/tool-use.md",
+    "domains/writing.md",
+)
 PERSONAL_DATA_PATTERNS = (
-    re.compile(r"(?i)c:[\\/]+users[\\/]+[^\\/\s]+"),
+    re.compile(
+        r"(?i)(?:[A-Z]:[\\/]+Users[\\/]+[^\\/\s]+|/(?:Users|home)/[^/\s]+|/"
+        + r"root(?:/|$))"
+    ),
     re.compile(r"(?i)[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}"),
 )
 
@@ -27,6 +43,23 @@ def read_markdown(path: Path, errors: list[str]) -> str:
     except (OSError, UnicodeError) as exc:
         errors.append(f"cannot read {path.relative_to(ROOT)}: {exc}")
         return ""
+
+
+def contains_personal_data(text: str) -> bool:
+    return any(pattern.search(text) for pattern in PERSONAL_DATA_PATTERNS)
+
+
+def scan_personal_data(root: Path, errors: list[str]) -> None:
+    for path in root.rglob("*"):
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            errors.append(f"cannot scan {path.relative_to(root)}: unreadable or non-UTF-8 file")
+            continue
+        if contains_personal_data(text):
+            errors.append(f"possible machine-specific personal data in {path.relative_to(root)}")
 
 
 def validate() -> list[str]:
@@ -58,6 +91,13 @@ def validate() -> list[str]:
                     f"{index_path.relative_to(ROOT)} is missing path to {other_acronym}: ../{other_folder}"
                 )
 
+    pels_root = ROOT / ".agent" / SYSTEMS["PELS"]
+    for relative_path in PELS_CONTENT_FILES:
+        path = pels_root / relative_path
+        text = read_markdown(path, errors)
+        if not any(line.strip() and not line.lstrip().startswith("#") for line in text.splitlines()):
+            errors.append(f"{path.relative_to(ROOT)} has no substantive body")
+
     ee_root = ROOT / ".agent" / SYSTEMS["EE"]
     ee_files = [path for path in ee_root.rglob("*") if path.is_file()]
     if len(ee_files) != EXPECTED_EE_FILES:
@@ -70,17 +110,7 @@ def validate() -> list[str]:
     if ".agent/AGENT_SYSTEMS.md" not in agents_text:
         errors.append("AGENTS.md is missing the shared startup hook")
 
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError):
-            continue
-        for pattern in PERSONAL_DATA_PATTERNS:
-            if pattern.search(text):
-                errors.append(f"possible machine-specific personal data in {path.relative_to(ROOT)}")
-                break
+    scan_personal_data(ROOT, errors)
 
     return errors
 

@@ -27,14 +27,16 @@ Maximum: 100.
 
 ## Baseline State
 
-No historical PELS scores existed at initialization. Scores below are results
-from the first recorded exercises, not claims of prior performance.
+No reproducible PELS score baseline is available. The initial practice notes
+did not retain category-level measurements or raw evidence, so their numeric
+scores have been withdrawn. Do not compare future runs against those scores.
 
 | Exercise | Baseline score | Result status | Repeat required |
-|---|---:|---|---|
-| Debugging | 96 | Completed 2026-11-29 | Yes |
-| Research | 93 | Completed 2026-11-29 | Yes |
-| Structured output | 99 | Completed 2026-11-29 | Yes |
+|---|---|---|---|
+| Debugging | Not scored | Summary only; evidence incomplete | Yes |
+| Research | Not scored | Summary only; source URLs not retained | Yes |
+| Structured output | Not scored | Summary only; independent parse not recorded | Yes |
 
 The benchmark is repeatable only when the task, inputs, tools, constraints,
-and evaluator rubric remain comparable.
+and evaluator rubric remain comparable. Record all category scores, raw
+outputs, and the evaluator's rationale before reporting a total.

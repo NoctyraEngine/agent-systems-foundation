@@ -14,3 +14,5 @@ jobs:
           python-version: "3.12"
       - name: Validate systems and cross-links
         run: python scripts/validate_systems.py
+      - name: Test validator
+        run: python -m unittest discover -s tests -t .
